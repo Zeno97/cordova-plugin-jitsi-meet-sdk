@@ -24,7 +24,7 @@
     xmlns:rim="http://www.blackberry.com/ns/widgets"
     xmlns:android="http://schemas.android.com/apk/res/android"
     id="cordova-plugin-jitsi-meet-sdk"
-    version="4.0.6">
+    version="5.0.0">
     <name>Jitsi Meet</name>
     <description>Cordova plugin with Jitsi Meet SDK features</description>
     <license>Apache 2.0</license>
@@ -68,12 +68,18 @@
             <string>For meeting purpose</string>
         </config-file>
 
+        <config-file target="*-Info.plist" parent="UIBackgroundModes">
+            <array>
+                <string>voip</string>
+            </array>
+        </config-file>
+
         <header-file src="src/ios/CDVJitsiMeet.h" />
         <source-file src="src/ios/CDVJitsiMeet.m" />
 
         <podspec>
             <pods use-frameworks="true" >
-                <pod name="JitsiMeetSDK" spec="3.10.4" />
+                <pod name="JitsiMeetSDK" spec="13.3.4" />
             </pods>
         </podspec>
 

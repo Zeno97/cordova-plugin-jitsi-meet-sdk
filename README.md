@@ -3,11 +3,11 @@ Cordova plugin for Jitsi Meet React Native SDK.
 
 All options, feature flags and listeners are available. 
 
-All feature flags available can be found here: https://github.com/jitsi/jitsi-meet/blob/master/react/features/base/flags/constants.js
+All feature flags available can be found here: https://jitsi.github.io/handbook/docs/dev-guide/mobile-feature-flags/
 
 ## Supported Platforms
-- __Android__ >= 23
-- __iOS__
+- __Android__ >= 26
+- __iOS__ >= 15
 
 ## Installation
 The plugin can be installed via Cordova-CLI
@@ -49,7 +49,6 @@ JitsiMeet.startConference(
     videoMuted: false,
     welcomePageEnabled: false,
     subject: "My amazing name",
-    audioOnly: false,
     //token: "your jwt token, if you have one",
     flags: {
         "chat.enabled": true,
@@ -90,19 +89,25 @@ JitsiMeet.startConference(
             //Broadcasted when a participant has joined the conference. 
             break;
         case "PARTICIPANT_LEFT":
-            //Broadcasted when a participant has joined the conference.
+            //Broadcasted when a participant has left the conference.
             break;
         case "ENDPOINT_TEXT_MESSAGE_RECEIVED":
             //Broadcasted when an endpoint text message is received. 
             break;
-	case "PARTICIPANTS_INFO_RETRIEVED":
-	    //Broadcasted when a RETRIEVE_PARTICIPANTS_INFO action is called. 
+        case "PARTICIPANTS_INFO_RETRIEVED":
+            //Broadcasted when a RETRIEVE_PARTICIPANTS_INFO action is called. 
             break;
-	case "CHAT_MESSAGE_RECEIVED":
-	    //Broadcasted when a chat text message is received.
+        case "CHAT_MESSAGE_RECEIVED":
+            //Broadcasted when a chat text message is received.
             break;
-	case "CHAT_TOGGLED":
-	    //Broadcasted when the chat dialog is opened or closed.
+        case "CHAT_TOGGLED":
+            //Broadcasted when the chat dialog is opened or closed.
+            break;
+        case "SCREEN_SHARE_TOGGLED":
+            //Broadcasted when a participant starts or stops sharing his screen.
+            break;
+        case "READY_TO_CLOSE":
+            //The SDK is ready to be closed / dismissed.
             break;
     }
 });
@@ -153,13 +158,22 @@ Broadcasted when a chat text message is received. The data HashMap contains a se
 ### CHAT_TOGGLED
 Broadcasted when the chat dialog is opened or closed. The data HashMap contains a isOpen key with a boolean value.
 
+### SCREEN_SHARE_TOGGLED
+Broadcasted when a participant starts or stops sharing his screen.
+
+### READY_TO_CLOSE
+The SDK is ready to be closed / dismissed.
+
 ## Broadcasting Actions
-Working in progress...
+I think would be a useless, but still I am thinking about it. If you need this feature open an issue and let me know.
 
 ## Issues
 The plugin will receive updates and fixes. Write in the Issues section for any problem.
 
+## Contribution
+Contributions are welcome. Make a branch and open a Pull Request with any useful information about your fix/feature.
+
 ## I am looking Freelance work!
-You can email me at maxcoppola97@libero.it
+You can email me at massimiliano.coppola97@gmail.com
 
 ### Thanks!

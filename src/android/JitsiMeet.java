@@ -22,14 +22,11 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.util.Log;
 
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
-import org.apache.cordova.CordovaWebView;
 import org.apache.cordova.CallbackContext;
 import org.apache.cordova.CordovaPlugin;
-import org.apache.cordova.CordovaInterface;
 import org.apache.cordova.PluginResult;
 import org.jitsi.meet.sdk.BroadcastEvent;
 import org.jitsi.meet.sdk.BroadcastIntentHelper;
@@ -42,7 +39,6 @@ import org.jitsi.meet.sdk.JitsiMeetConferenceOptions;
 import org.jitsi.meet.sdk.JitsiMeetUserInfo;
 
 import java.net.URL;
-import java.util.Map;
 
 public class JitsiMeet extends CordovaPlugin {
     public static final String TAG = "JitsiMeet";
@@ -120,11 +116,6 @@ public class JitsiMeet extends CordovaPlugin {
             }
             builder.setAudioMuted(JSONoptions.optBoolean("audioMuted",false));
             builder.setVideoMuted(JSONoptions.optBoolean("videoMuted",false));
-            builder.setAudioOnly(JSONoptions.optBoolean("audioOnly",false));
-            builder.setWelcomePageEnabled(JSONoptions.optBoolean("welcomePageEnabled",false));
-
-            // Required to bypass call dealer issue
-            builder.setFeatureFlag("call-integration.enabled", false);
 
             // Configurazione flags di options
             try {
@@ -145,7 +136,7 @@ public class JitsiMeet extends CordovaPlugin {
 
                 }
             }
-            catch (Exception e) {}
+            catch (Exception ignored) {}
 
             JitsiMeetConferenceOptions options = builder.build();
             JitsiMeetActivity.launch(context,options);
@@ -310,6 +301,19 @@ public class JitsiMeet extends CordovaPlugin {
         intentFilter = new IntentFilter();
         intentFilter.addAction(BroadcastEvent.Type.CHAT_TOGGLED.getAction());
         LocalBroadcastManager.getInstance(getInstance().cordova.getActivity()).registerReceiver(chatToggledReceiver, intentFilter);
+
+        //
+        BroadcastReceiver screenShareToggledReceiver = new BroadcastReceiver() {
+            public void onReceive(Context context, Intent intent) {
+                PluginResult pluginResult = new PluginResult(PluginResult.Status.OK,"SCREEN_SHARE_TOGGLED");
+                pluginResult.setKeepCallback(true);
+                jitsiCallbackContext.sendPluginResult(pluginResult);
+            }
+        };
+        intentFilter = new IntentFilter();
+        intentFilter.addAction(BroadcastEvent.Type.SCREEN_SHARE_TOGGLED.getAction());
+        LocalBroadcastManager.getInstance(getInstance().cordova.getActivity()).registerReceiver(screenShareToggledReceiver, intentFilter);
+
     }
        
     /**
@@ -318,6 +322,7 @@ public class JitsiMeet extends CordovaPlugin {
     private Intent getForegroundIntent(Context app) {
         Intent intent = app.getPackageManager().getLaunchIntentForPackage(app.getPackageName());
 
+        assert intent != null;
         intent.addFlags(
                 Intent.FLAG_ACTIVITY_REORDER_TO_FRONT |
                         Intent.FLAG_ACTIVITY_SINGLE_TOP |

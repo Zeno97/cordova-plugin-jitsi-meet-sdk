@@ -1,25 +1,21 @@
-ext.cdvMinSdkVersion = 23
+ext.cdvMinSdkVersion = 26
 
 android {
 	repositories {
-		google()
-		jcenter()
 		maven {
-		    url "https://github.com/jitsi/jitsi-maven-repository/raw/master/releases"
-			content {
-                		includeGroup("org.jitsi.react")
-                		includeGroup("org.webkit")
-                		includeGroupByRegex("com.facebook.*")
-            		}
-		}
+            url "https://github.com/jitsi/jitsi-maven-repository/raw/master/releases"
+        }
+        google()
+        mavenCentral()
+        maven { url 'https://www.jitpack.io' }
 	}
 
 	dependencies {
-		implementation ('org.jitsi.react:jitsi-meet-sdk:3.+') { transitive = true }
+		implementation ('org.jitsi.react:jitsi-meet-sdk:13.3.3') { transitive = true }
 	}
 
 	compileOptions {
-		sourceCompatibility JavaVersion.VERSION_1_8
-		targetCompatibility JavaVersion.VERSION_1_8
+		sourceCompatibility JavaVersion.VERSION_21
+		targetCompatibility JavaVersion.VERSION_21
 	}
 }

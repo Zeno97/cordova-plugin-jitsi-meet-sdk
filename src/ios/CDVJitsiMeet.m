@@ -56,6 +56,29 @@
         builder.serverURL = [NSURL URLWithString:serverURL];
         builder.room = room;
         
+        JitsiMeetUserInfo *userInfo = [[JitsiMeetUserInfo alloc] init];
+        id avatarValue = meetingOptions[@"avatar"];
+        if ([avatarValue isKindOfClass:[NSString class]] &&
+            [(NSString *)avatarValue length] > 0) {
+            NSURL *avatarURL = [NSURL URLWithString:avatarValue];
+            if (avatarURL) {
+                userInfo.avatar = avatarURL;
+            }
+        }
+
+        id displayNameValue = meetingOptions[@"displayName"];
+        if ([displayNameValue isKindOfClass:[NSString class]] &&
+            [(NSString *)displayNameValue length] > 0) {
+            userInfo.displayName = displayNameValue;
+        }
+
+        id emailValue = meetingOptions[@"email"];
+        if ([emailValue isKindOfClass:[NSString class]] &&
+            [(NSString *)emailValue length] > 0) {
+            userInfo.email = emailValue;
+        }
+        builder.userInfo = userInfo;
+        
         NSString *subject = [meetingOptions objectForKey:@"subject"];
         if([subject isEqual:nil] == false){
             builder.subject = subject;
@@ -65,17 +88,11 @@
             builder.token = token;
         }
         
-        BOOL audioOnly = [[meetingOptions objectForKey:@"audioOnly"] boolValue];
-        [builder setAudioOnly:audioOnly];
-        
         BOOL audioMuted = [[meetingOptions objectForKey:@"audioMuted"] boolValue];
         [builder setAudioMuted:audioMuted];
         
         BOOL videoMuted = [[meetingOptions objectForKey:@"videoMuted"] boolValue];
         [builder setVideoMuted:videoMuted];
-        
-        BOOL welcomePageEnabled = [[meetingOptions objectForKey:@"welcomePageEnabled"] boolValue];
-        [builder setWelcomePageEnabled:welcomePageEnabled];
         
         
         //flags
@@ -104,12 +121,15 @@
 
 - (void)disposeConference:(CDVInvokedUrlCommand*)command
 {
+    if(self.jitsiMeetView){
+        [self.jitsiMeetView leave];
+    }
+
+    CDVPluginResult *disposeResult = [CDVPluginResult resultWithStatus:CDVCommandStatus_OK
+                                                       messageAsString:@"success"];
+    [self.commandDelegate sendPluginResult:disposeResult callbackId:command.callbackId];
     self.lastCallbackId = nil;
     self.result = nil;
-    if(self.jitsiMeetView){
-        [self.jitsiMeetView removeFromSuperview];
-        self.jitsiMeetView = nil;
-    }
 }
 
 - (void)conferenceWillJoin:(NSDictionary *)data {
@@ -225,5 +245,22 @@
     [self.result setKeepCallbackAsBool:YES];
     [self.commandDelegate sendPluginResult:self.result
                                 callbackId:self.lastCallbackId];
+}
+
+- (void)readyToClose:(NSDictionary *)data {
+    NSLog(@"Ready to close");
+        
+    self.result = [CDVPluginResult resultWithStatus:CDVCommandStatus_OK
+                                 messageAsString:@"READY_TO_CLOSE"];
+    [self.commandDelegate sendPluginResult:self.result
+                                callbackId:self.lastCallbackId];
+
+    if(self.jitsiMeetView){
+        [self.jitsiMeetView removeFromSuperview];
+        self.jitsiMeetView = nil;
+    }
+
+    self.lastCallbackId = nil;
+    self.result = nil;
 }
 @end
