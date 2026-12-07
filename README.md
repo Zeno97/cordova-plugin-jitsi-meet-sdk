@@ -173,7 +173,4 @@ The plugin will receive updates and fixes. Write in the Issues section for any p
 ## Contribution
 Contributions are welcome. Make a branch and open a Pull Request with any useful information about your fix/feature.
 
-## I am looking Freelance work!
-You can email me at massimiliano.coppola97@gmail.com
-
 ### Thanks!
